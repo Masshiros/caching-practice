@@ -12,32 +12,32 @@ import { RefreshAheadStrategy } from '../strategies/refresh-ahead.strategy';
  */
 @Injectable()
 export class StrategyFactoryService {
-  constructor(
-    private readonly cacheAsideStrategy: CacheAsideStrategy,
-    private readonly readThroughStrategy: ReadThroughStrategy,
-    private readonly writeThroughStrategy: WriteThroughStrategy,
-    private readonly writeBehindStrategy: WriteBehindStrategy,
-    private readonly refreshAheadStrategy: RefreshAheadStrategy,
-  ) {}
-  
-  /**
-   * Get strategy by type
-   */
-  getStrategy(type: CacheStrategyType): ICacheStrategy {
-    switch (type) {
-      case CacheStrategyType.CACHE_ASIDE:
-        return this.cacheAsideStrategy;
-      case CacheStrategyType.READ_THROUGH:
-        return this.readThroughStrategy;
-      case CacheStrategyType.WRITE_THROUGH:
-        return this.writeThroughStrategy;
-      case CacheStrategyType.WRITE_BEHIND:
-        return this.writeBehindStrategy;
-      case CacheStrategyType.REFRESH_AHEAD:
-        return this.refreshAheadStrategy;
-      default:
-        // Default to cache-aside
-        return this.cacheAsideStrategy;
+    constructor(
+        private readonly cacheAsideStrategy: CacheAsideStrategy,
+        private readonly readThroughStrategy: ReadThroughStrategy,
+        private readonly writeThroughStrategy: WriteThroughStrategy,
+        private readonly writeBehindStrategy: WriteBehindStrategy,
+        private readonly refreshAheadStrategy: RefreshAheadStrategy,
+    ) { }
+
+    /**
+     * Get strategy by type
+     */
+    getStrategy(type: CacheStrategyType): ICacheStrategy {
+        switch (type) {
+            case CacheStrategyType.CACHE_ASIDE:
+                return this.cacheAsideStrategy;
+            case CacheStrategyType.READ_THROUGH:
+                return this.readThroughStrategy;
+            case CacheStrategyType.WRITE_THROUGH:
+                return this.writeThroughStrategy;
+            case CacheStrategyType.WRITE_BEHIND:
+                return this.writeBehindStrategy;
+            case CacheStrategyType.REFRESH_AHEAD:
+                return this.refreshAheadStrategy;
+            default:
+                // Default to cache-aside
+                return this.cacheAsideStrategy;
+        }
     }
-  }
 }
